@@ -1,0 +1,12 @@
+{
+  "name": "barnraise-marketplace",
+  "owner": { "name": "Fabio" },
+  "metadata": { "description": "A software development team of agents and skills for greenfield projects: from the PO to reviewed code." },
+  "plugins": [
+    {
+      "name": "barnraise",
+      "source": "./",
+      "description": "A full development team: PO, UX/UI, Architect, Dev, QA, Reviewer, Security and DevOps."
+    }
+  ]
+}

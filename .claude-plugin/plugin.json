@@ -1,0 +1,9 @@
+{
+  "name": "barnraise",
+  "description": "A full software development team as agents and skills: PO, UX/UI, Architect, Dev, QA, Reviewer, Security and DevOps, from idea to delivery.",
+  "version": "0.1.0",
+  "icon": "assets/icon.png",
+  "author": { "name": "Fabio" },
+  "license": "MIT",
+  "keywords": ["agents", "skills", "product-owner", "ux", "dev", "qa", "pipeline"]
+}
