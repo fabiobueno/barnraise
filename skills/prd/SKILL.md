@@ -45,7 +45,7 @@ Performance, accessibility (WCAG AA), security, privacy, languages, platforms.
 What will not be done, explicitly.
 
 ## Constraints and preferences
-Deadline, budget, regulatory, stack preferred by the stakeholder.
+Deadline, regulatory, stack preferred by the stakeholder (budget only if the stakeholder raised it).
 
 ## Risks and open questions
 
@@ -59,7 +59,8 @@ Filled in the technical design phase.
 Rules for the product content:
 - Describe observable behavior, not implementation. No file paths or code snippets.
 - Each story needs at least one testable acceptance criterion. A vague criterion ("fast", "intuitive") becomes a number or a behavior.
-- Prioritize with MoSCoW. A lean v1 is worth more than a complete list.
+- Prioritize with MoSCoW. A lean v1 is worth more than a complete list. **Must means: without this story, the success sentence of the interview stops being true.** If it would still hold, the story is Should or Could.
+- Do not write stories for accounts, login, online access or integrations unless the interview recorded them as a requirement of the product (see the interview's scope guard).
 
 ## Skeptical review (before handing over)
 
@@ -71,6 +72,10 @@ Split the result into three groups:
 - **For the stakeholder**: only they can answer and it changes the result. Bring it in a single message, the most important first, and update the PRD with the answers.
 
 Hand over the PRD with a short list of the decisions you made, for the stakeholder to check.
+
+## Cut check (before the gate)
+
+Show the stakeholder a short table: how many stories per priority and, for each *Must*, the one-line reason the success sentence needs it. Then ask: **"What would you cut from v1?"** Move what they name to *Won't* or *Could* and update the PRD. As a guide, a Light project has about 8 stories or fewer and a Standard one up to about 15; beyond that, say so and offer to cut.
 
 ## Mandatory gate
 

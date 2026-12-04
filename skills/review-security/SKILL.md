@@ -49,6 +49,10 @@ Dispatch the `security` agent (**mode 3**). It examines the **whole project** th
 
 Dispatch the `security` agent (**mode 4**). For each threat in the architecture's threat model, it says whether the mitigation is **proven**, **implemented without proof** (a test is missing), **absent** or **divergent**. A threat without proven mitigation is a finding: the missing test becomes a ticket.
 
+### Proportion and exposure
+
+Read the exposure the PRD and the threat model assume. If the product **runs only on the stakeholder's machine, with no network exposure**, say so at the top of the report: keep layers 1 and 3 short, mark the OWASP categories that need exposure as *not applicable* with that reason, and note that publishing later reopens this review (the `delivery` skill, section 2). Do not demand login, rate limits or headers for a product that is not exposed.
+
 ### Profile
 
 - **Light:** layer 1 (diff) and layer 3 (threats), short; layer 2 only on categories A01, A03 and A05.

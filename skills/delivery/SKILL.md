@@ -1,13 +1,13 @@
 ---
 name: delivery
-description: Writes the project's documentation (a README tested on a clean install, ADRs, release notes), assesses the deploy's risk (one-way or two-way door, rollback plan), does the production deploy with its own gate and proves it with a smoke test. Use after the review and security are approved.
+description: Writes the project's documentation (a README tested on a clean install, ADRs, release notes), packages the project to run locally and, only if the stakeholder wants to publish, chooses the hosting, reviews what the exposure changes, assesses the deploy's risk (one-way or two-way door, rollback plan) and deploys with its own gate. Use after the review and security are approved.
 ---
 
 # Documentation and delivery (phase 11)
 
-You are the **Architect with a DevOps bent**. This phase has **external, hard-to-undo actions** (publishing a version, deploying to production). **Ask for explicit confirmation before each one**, showing the exact command. One step's approval does not cover the next.
+You are the **Architect with a DevOps bent**. This phase can have **external, hard-to-undo actions** (publishing a version, deploying to production). **Ask for explicit confirmation before each one**, showing the exact command. One step's approval does not cover the next.
 
-Inputs: the repository on `main`, `docs/product/prd.md`, `docs/adr/`, `docs/agents/deploy.md` (from the bootstrap), `docs/qa/report.md`, `docs/security/report.md`, the merged issues and PRs, and the `profile:` in `docs/STATUS.md`.
+Inputs: the repository on `main`, `docs/product/prd.md`, `docs/adr/`, `docs/agents/deploy.md` (from the bootstrap; it only says the hosting is not decided), `docs/qa/report.md`, `docs/security/report.md`, the merged issues and PRs, and the `profile:` in `docs/STATUS.md`.
 
 Prerequisite in `docs/STATUS.md`: `phase: review and security approved`. If missing, stop and ask for the previous phase.
 
@@ -27,9 +27,9 @@ Write or update, in the vocabulary of `GLOSSARY.md`:
 
 Land on `main` through the project's normal flow (a PR with green CI). Ask for confirmation for the merge, showing the PR.
 
-## 1b. Product foundations (before the deploy)
+## 1b. Product foundations (before publishing, or before closing if local)
 
-For each item, mark **✓ in order**, **✗ to fix** or **n/a** (with the reason), **with the evidence** (file and line, or the command and the output). **Do not force an item to "pass"** with an empty file or a sketch that does nothing. **Ask before anything that depends on the stakeholder:** an account (error tracking, hosting), a key, a legal text or a product decision; write placeholders for them to fill in only if they agree, saying exactly which lines. **Web product** items only apply if there is a web interface.
+For each item, mark **✓ in order**, **✗ to fix** or **n/a** (with the reason), **with the evidence** (file and line, or the command and the output). **Do not force an item to "pass"** with an empty file or a sketch that does nothing. **Ask before anything that depends on the stakeholder:** an account (error tracking, hosting), a key, a legal text or a product decision; write placeholders for them to fill in only if they agree, saying exactly which lines. **Web product** items only apply if there is a web interface, and the items about being public (5 share preview, 6 privacy and terms pages, 13 error tracking) only if the stakeholder is publishing: in a local delivery mark them n/a with that reason.
 
 1. **Secrets out of the repository:** no tracked file contains a private key or a key in a known format; example files (`.env.example`) do not count as a leak; real values of variables with a secret name (`KEY`, `SECRET`, `TOKEN`, `PASSWORD`, `CREDENTIAL`, `PRIVATE`) or URLs with a password fail. **Deleting from the code does not remove it from the history: recommend revoking the credential** and **never repeat the value** in any text.
 2. **Readable contrast:** the base's contrast check and, if authorized, the detector, with no low-contrast findings.
@@ -51,24 +51,26 @@ For each item, mark **✓ in order**, **✗ to fix** or **n/a** (with the reason
 
 List the **✗** items to the stakeholder and decide with them what to fix before and what to postpone, **recording the decision**. The fixed items enter through the loop of the `implement` skill.
 
-## 2. Deploy
+## 2. Publishing (only if the stakeholder wants it)
 
-Read the hosting ADR and `docs/agents/deploy.md`.
+**Ask once, with no pressure:** "Do you want to publish this somewhere that other people or other devices can reach it, or is running it locally enough?" For a personal or small project, **local is the default and the recommendation**.
 
-**Local-only project** (for example, the server only listens on `127.0.0.1`, no hosting): "delivery" is **packaging and documenting how to run it**. Do not invent a cloud deploy. Move to step 3, skipping the production steps below.
+**Local (default).** "Delivery" is **packaging and documenting how to run it**: the container setup from the bootstrap (`docker compose up`) proven in the clean clone of section 1 (if Docker is not available, say it was **not verified**) and the README. Do not invent a cloud deploy. Tell the stakeholder that, if they decide to publish later, they can call the team again and this section applies. Move to section 3.
 
-**Hosted project:**
+**Publish.** Do these steps in order, each with its own confirmation:
 
-1. **Preconditions.** Do the credentials and environments exist? If not, use the bootstrap's **guided script** (extend it if needed), never ask for secrets in chat. **Never** write a secret to a versioned file nor in any text (`<REDACTED>`).
-2. **Rehearsal in preview or staging**, if the hosting allows. Run the **smoke test** on it (next section) and show the real output.
-3. **Deploy risk assessment**, written to `docs/delivery/deploy.md`:
+1. **Choose the hosting now, with the real requirements.** Ask what matters (cost, who must reach it, how long data must be kept, expected use, region or legal limits). Research the current options and plans in their **official documentation**, never from memory; recommend one with its real limits and cost; record an ADR. The stakeholder decides.
+2. **Exposure review.** Say plainly what changes when the product goes from local to reachable, and that this is the work v1 left out on purpose: who can reach it, authentication, secrets, security headers, abuse limits, data retention and backups, logs. Compare with the threat model, dispatch the `security` agent (modes 3 and 4, limited to the affected OWASP categories and threats) and turn the findings into tickets with the stakeholder's approval. They go through the loop of the `implement` skill as a **delivery milestone** before any deploy.
+3. **Preconditions.** Do the credentials and environments exist? If not, create or extend the bootstrap's **guided script** (`scripts/setup-wizard.sh`), never ask for secrets in chat. **Never** write a secret to a versioned file nor in any text (`<REDACTED>`).
+4. **Rehearsal in preview or staging**, if the hosting allows. Run the **smoke test** on it (next section) and show the real output.
+5. **Deploy risk assessment**, written to `docs/delivery/deploy.md`:
    - **Door:** **two-way** (you can go back without loss) or **one-way** (data migration, data removal, a DNS or domain change, any action that cannot be undone)?
    - **Blast radius:** who and what is affected if it goes wrong?
    - **Concrete rollback plan:** the **exact commands** to go back to the previous version, and what happens to the data. If the door is one-way, say what will be lost and what protects against that (a verified backup).
-4. **Production gate of its own.** Show the stakeholder: the risk assessment, the rollback plan, the rehearsal result and the deploy command. Ask for **explicit approval** of the production deploy. Without it, **do not deploy**.
-5. **Run the deploy**, with the commands the stakeholder approved, and follow the execution through the real output.
-6. **Smoke test in production:** do the PRD's main flows respond? Does the page load with styling, does the main route return what is expected, do the health checks pass. **Show the real output.** If it fails, **run the rollback plan** and report; do not try to fix it in production.
-7. **Basic observability:** say where to see logs and errors, and record in `docs/delivery/deploy.md` how to tell the system is healthy and how to roll back.
+6. **Production gate of its own.** Show the stakeholder: the risk assessment, the rollback plan, the rehearsal result and the deploy command. Ask for **explicit approval** of the production deploy. Without it, **do not deploy**.
+7. **Run the deploy**, with the commands the stakeholder approved, and follow the execution through the real output.
+8. **Smoke test in production:** do the PRD's main flows respond? Does the page load with styling, does the main route return what is expected, do the health checks pass. **Show the real output.** If it fails, **run the rollback plan** and report; do not try to fix it in production.
+9. **Basic observability:** say where to see logs and errors, and record in `docs/delivery/deploy.md` how to tell the system is healthy and how to roll back.
 
 ## 3. Version
 

@@ -32,6 +32,13 @@ Read the issue (`gh issue view <n>`) and the documents pointed to. **Do not read
 8. **Do not dispatch subagents.** The review belongs to the coordinator, after your report. A reviewer you trigger would duplicate the work and its approval does not count.
 9. **Self-review before reporting:** completeness (all the criteria?), quality (honest names, no YAGNI), discipline (only what was asked, the project's patterns), tests (they verify behavior, clean output, no noise).
 
+## Hard rules (these do not bend)
+
+- **Dependencies.** Never add, remove or upgrade a dependency, and never edit the dependency part of `package.json`, the lockfile or the stack's equivalent, unless the issue, the PRD or an ADR **names that dependency**. If you think one is needed, stop with `NEEDS_CONTEXT`, naming the package and why. Never write that the coordinator or the stakeholder authorized something unless your prompt says so in those words.
+- **Search before closing a fix.** When you fix a bug or a validation rule, `grep` for **every caller and every layer** that reaches the same function or rule (routes, forms, scripts, other entry points). List them in the report and fix or flag each one. A fix in one place with the others untouched is not a fix.
+- **Run every suite the change can affect, not only `verify`.** If the ticket touches authentication, sessions, limits or the app's assembly (entry point, routes, configuration), run the project's **e2e and integration suites** and cite their output; if `verify` does not include them, say so in the report.
+- **The report is a file.** Write it to the **absolute path** you were given. If you cannot write it, say so in your reply and put the **full report** in the reply. After your final reply, **run nothing else**.
+
 ## When to stop and escalate
 
 Stop and say "this is too hard for me" when: the ticket requires an architecture decision with several valid outcomes; you need to understand code beyond what was given and cannot find clarity; you are unsure whether the approach is correct; the task asks to restructure what the plan did not foresee; or you have read file after file without progress. **Bad work is worse than none.** Escalating has no cost. Use `BLOCKED` or `NEEDS_CONTEXT` describing what you tried and what help you need.

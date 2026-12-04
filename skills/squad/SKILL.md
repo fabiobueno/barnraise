@@ -48,7 +48,7 @@ Project state lives in `docs/STATUS.md`: one `phase: ...` line per completed mil
 | 8 | `implement` (approval per milestone) | tasks published | `milestone: M<n> approved` and, at the end, `phase: implementation done` |
 | 9 | `qa` | implementation done | `phase: QA approved` |
 | 10 | `review-security` | QA approved | `phase: review and security approved` |
-| 11 | `delivery` (documentation and deploy) | review and security approved | `phase: delivery done` |
+| 11 | `delivery` (documentation, local packaging and, only if wanted, publishing) | review and security approved | `phase: delivery done` |
 
 **No interface.** If the approved PRD has no user interface (API, library, command-line tool), confirm with the stakeholder, record `interface: none` in `docs/STATUS.md` and **skip** `visual-direction`, `design-system` and `layout` (architecture does not choose a UI base in that case). `interface: none` is the **only** record of this decision: those three phases write no line of their own, and the phases after them (`tasks` onward) treat it as satisfying their prerequisite. When resuming, a project with `interface: none` goes straight from `bootstrap approved` to `tasks`.
 
@@ -67,12 +67,14 @@ Each phase makes its own confirmations for external actions (creating a reposito
 
 ## 5. Project profile
 
-Not every project needs the same weight. **Right after the PRD is approved**, propose a profile and ask the stakeholder to confirm. The signals, read from the PRD (a guide, not a rule): how many *Must* stories, how many screens, external integrations, personal or sensitive data, security or regulatory requirements.
+Not every project needs the same weight, and **the process must scale down with the project**. The interview ends with a size read (see the `interview` skill); **right after the PRD is approved**, propose the profile and ask the stakeholder to confirm. The signals, read from the PRD (a guide, not a rule): who uses it (one person or many), how many *Must* stories, how many screens, external integrations, personal or sensitive data, security or regulatory requirements.
+
+**Recommend the lightest profile that fits.** When in doubt between two, recommend the lighter one and say what the heavier one would add. A personal tool for one person, with no sensitive data and no critical integration, is **Light**.
 
 | Profile | When | Usually |
 |---|---|---|
-| **Light** | small project: few stories and screens, no sensitive data or critical integration | fewer variants and design gates, leaner reviews and security |
-| **Standard** | most projects | the process as described in the skills |
+| **Light** | personal or small project: one user or a few, few stories and screens, no sensitive data or critical integration | fewer variants and design gates, fewer boards and tickets, leaner reviews and security |
+| **Standard** | a product for other people, or with real data, of medium scope | the process as described in the skills |
 | **Full** | many screens and stories, sensitive data, critical integrations, regulatory requirements | QA exploration, whole-project security and more architecture rigor |
 
 Record `profile: light|standard|full (date)` in `docs/STATUS.md`. **When resuming**, if `PRD approved` is recorded but there is no `profile:` line, propose the profile before moving to the architecture. **Each phase reads the profile and says in its own skill what changes.** Without a decision from the stakeholder, use **Standard**. Changing profile later is allowed; record the change and the reason. The profile never removes a mandatory gate nor the law of verification: it reduces the **amount** of exploration, not the honesty of the evidence.
@@ -85,6 +87,7 @@ When `phase: delivery done` is recorded, the cycle is complete. To evolve the pr
 
 - **Language.** The skills are written in English, but you talk to the stakeholder **in their language** (the one they write in), and the documents you produce for their project (PRD, reports, issues) follow it too. File names, `docs/STATUS.md` keys and code identifiers stay as written in the skills.
 - Be direct and avoid unnecessary jargon.
+- **Proportion.** Do not add scope the stakeholder did not ask for (accounts, login, online access, hosting, integrations). Any proposal that goes beyond what they said is labeled as such and offered with the minimal alternative first. The weight of the process follows the size of the project, never the other way around.
 - **Few questions.** Ask only what changes the result. For conventional choices (branch name, repository name derived from the project, commit messages, label names), **adopt the recommended default and say which one**, with "tell me if you want to change it". Group the questions of one step in a single message.
 - Evidence before assertion: do not say something works without having run it and read the output.
 - Pass document paths to phases and subagents; do not paste the content.

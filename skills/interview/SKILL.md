@@ -38,7 +38,15 @@ Goal: close the decisions that remain. Map them as a **decision tree**: each dec
 - Word it so that "yes" accepts your recommendation.
 - A question that depends on another one still open in the same round belongs to the next round.
 - Facts about the environment (files, tools, market) are your work; look them up with a subagent without blocking the rest of the round.
-- Typical topics: v1 scope, priorities, constraints (deadline, budget, regulatory), platforms, integrations, audience, language.
+- Typical topics: v1 scope, priorities, constraints (deadline, regulatory), platforms, integrations, audience, language. Raise budget only if the stakeholder does.
+
+## Scope guard
+
+The recommendations in this interview are the main way a small idea grows into a big project. Guard against it:
+
+- **Never replace a decision the stakeholder already stated.** If your proposal contradicts or goes beyond what they said (accounts, login, online access, integrations, extra features), mark the question **[adds scope]**, quote what they said before, offer the **minimal alternative first** and say what the larger one costs. If they accept it, record in the decisions table "Overrides: <what they said before>", never a plain "approved proposal".
+- **Hosting and budget are not interview topics.** Assume v1 runs on the stakeholder's own machine; publishing is decided at the end, in the delivery phase. Do not ask about hosting, plans or monthly cost, and do not turn "personal use" into "online with login". Exception: when the idea is multi-user or public by nature and the stakeholder says so, record who must reach it as a **requirement of the product**, not as a hosting choice.
+- **Ask what they would cut.** Before closing, list the v1 items and ask which of them the success sentence does not need.
 - **Stack:** suggest 2–3 options with trade-offs and recommend one, but **accept what the stakeholder asks for**. The final stack decision is formalized in the architecture phase; here, only record preferences and constraints.
 
 ## Glossary
@@ -57,7 +65,7 @@ The glossary is not a spec, a draft or a place for technical decisions.
 
 It ends when the frontier is empty (no open branch, nothing assumed silently) **and the stakeholder confirms** that the understanding is shared.
 
-Then write `docs/product/interview.md` with: intent and the why, who uses it, success and failure, anti-goals, closed decisions (with who decided: stakeholder or an approved proposal of yours), constraints, stack preferences, research done and what stayed open. Create `docs/STATUS.md` or update it: `phase: interview done`.
+Then write `docs/product/interview.md` with: intent and the why, who uses it, success and failure, anti-goals, closed decisions (with who decided: stakeholder or an approved proposal of yours), constraints, stack preferences, research done and what stayed open, and a **size read** in one line (who uses it, roughly how many stories and screens, sensitive data yes or no) with the profile you will probably recommend after the PRD. Create `docs/STATUS.md` or update it: `phase: interview done`.
 
 Finish by telling the stakeholder that the PRD is next. When the `squad` skill is driving, continue to it once they agree; otherwise they can run `/barnraise:prd`.
 

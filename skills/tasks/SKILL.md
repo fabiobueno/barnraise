@@ -30,6 +30,8 @@ Break the work into tickets that:
 
 **Sizing:** a task is the smallest unit that carries its own test cycle and deserves a reviewer's gate. Configuration, scaffolding and documentation go in the ticket whose delivery needs them. Only split where a reviewer could reject one ticket and approve its neighbor. Each ticket ends in an independently testable delivery.
 
+**Proportion.** Every ticket costs a developer, a reviewer and a verification, so **prefer fewer, thicker slices** and fuse tickets that only add one field, state or message to a slice that already exists. As a guide: **Light** about 8 tickets and 1 or 2 milestones; **Standard** up to about 15. If the breakdown goes beyond that, show the stakeholder why and offer to cut v1 scope before publishing.
+
 **The design system already exists in code.** It was built in its own phase, inside the real UI base, so no ticket recreates components or "ports" anything. Tickets **compose** those components following the layout's **approved boards** (the snapshot in the repository): the board is the visual reference and the components in the code are what you use. If a ticket finds that a component is missing, that is a **design system change**, handled as an exception with the stakeholder's approval, and not part of the slice.
 
 **Broad refactoring (exception).** A mechanical change whose blast radius reaches the whole codebase does not fit a vertical slice. Sequence it as **expand–migrate–contract**: first add the new form beside the old one; migrate the callers in batches (each batch a ticket blocked by "expand"); finally delete the old form in a ticket blocked by all the batches. In a new project this is rare.
@@ -109,9 +111,9 @@ When approved, update `docs/STATUS.md`: `phase: tasks published`, with the date 
 
 Read `profile:` in `docs/STATUS.md`.
 
-- **Light:** *Review Focus* of up to 3 items.
-- **Standard:** as described (5 items).
-- **Full:** *Review Focus* of up to 8 items and, for each ticket that touches personal data or authorization, a security acceptance criterion.
+- **Light:** *Review Focus* of up to 3 items; about 8 tickets and 1 or 2 milestones.
+- **Standard:** as described (5 items); up to about 15 tickets.
+- **Full:** *Review Focus* of up to 8 items, no ticket cap (justify the size) and, for each ticket that touches personal data or authorization, a security acceptance criterion.
 
 ## Attribution
 Vertical slices, blockers, interrogation, ordered publishing and the broad-refactoring exception (expand–migrate–contract) are adapted from `to-tickets` (mattpocock/skills, MIT). Task sizing, global constraints and the *Review Focus* are adapted from `writing-plans` (obra/superpowers, MIT). See `THIRD_PARTY_NOTICES.md`.

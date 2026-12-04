@@ -46,7 +46,7 @@ The stakeholder **compares and comments directly on the canvas**; read the comme
 
 The final screens are **complete and consistent** boards of the `<Project>: screens` canvas:
 
-- one board per **screen × state** of the inventory (default, empty, loading, error, success, no permission, open dialogs), plus mobile, named `<screen>-<state>`;
+- **boards by profile.** **Light:** one board per screen with its states side by side on it, desktop and mobile. **Standard:** one board per screen with its states grouped on it, and a separate board named `<screen>-<state>` only for the key screens' states that change the layout (empty, error, open dialogs). **Full:** one board per **screen × state**. Every state in the inventory is covered in every profile (default, empty, loading, error, success, no permission, open dialogs): the profile changes how many boards carry them, not whether they are drawn;
 - the screens are **linked** per the approved flows (links between boards), forming a clickable prototype of the main flows;
 - **mobile first**: draw mobile (390 px) and desktop, and validate the responsiveness logic at 360, 768, 1024 and 1440 px;
 - **only design system components.** If a component or variant is missing, **stop**, propose the change to the design system (the component, its states and the tokens from `DESIGN.md`), ask for the stakeholder's approval, make it in the design system phase (code **and** sync with Claude) and only then continue. The design system is the single source.
@@ -91,7 +91,12 @@ Adopt it **after** the direction is decided: `DESIGN.md` and the stakeholder's b
 
 ## Verification
 
-The Design type says **not to render or capture** without the stakeholder asking. So:
+The Design type says **not to render or capture** the boards unless the stakeholder asks. But a board that was never rendered can be broken without anyone knowing (in a real run, 22 of 50 boards failed to mount and only the stakeholder's eye found out). So **before the gate, ask once**: "May I open the boards in a browser to check that they all load, with no errors or blank areas?"
+
+- **If yes:** render each board in a headless browser (at 390 and 1280 px), record console errors, blank areas and horizontal overflow, fix what fails (with the stakeholder's consent for design changes) and show the real result.
+- **If no:** say in the handover that the boards were **never rendered** and that the visual check is entirely the stakeholder's.
+
+Then:
 
 1. **Structural, over the canvas files:**
    - every PRD interface story has at least one board (the matrix in `docs/design/layout.md` matches the boards); every board has a story;

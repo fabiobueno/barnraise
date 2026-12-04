@@ -17,13 +17,17 @@ Nothing is built in this phase: no scaffold, no dependencies, no product code. R
 
 In a new project, prefer a **modular monolith and mature, popular technology**, and only introduce complexity (microservices, queues, cache, multiple databases) when the **PRD proves a need**. For each unusual piece, say which requirement justifies it. "It might be useful in the future" is not a justification.
 
+**Security and robustness follow the PRD's real exposure.** A tool that runs on one person's machine gets a short threat model that says so. Do not add login, rate limits, SSRF protection, locking schemes or similar unless the PRD's exposure requires them, and name the requirement that justifies each one. If publishing later changes the exposure, the delivery phase reopens this (it is not decided now).
+
 ## 1. Constraints
 
-Summarize for the stakeholder, in a few lines, the constraints that already exist: platform, stack and UI base preference, budget, deadline, hosting, regulatory (e.g. GDPR, LGPD), the team that will maintain it. Ask only what is missing and would change the decision.
+Summarize for the stakeholder, in a few lines, the constraints that already exist: platform, stack and UI base preference, deadline, regulatory (e.g. GDPR, LGPD), the team that will maintain it. **Do not ask about budget or hosting**: v1 runs on the stakeholder's machine and publishing is decided in the delivery phase. Ask only what is missing and would change the decision.
 
 ## 2. Stack
 
-Propose **2–3 complete, coherent packages**: front end, back end, database, authentication, hosting and CI. For each: trade-offs, approximate cost, main risk and learning curve. Recommend one and explain why.
+Propose **2–3 complete, coherent packages**: front end, back end, database and, **only if the PRD requires it**, authentication. For each: trade-offs, main risk and learning curve. Recommend one and explain why.
+
+**Hosting is not part of the package and cost is not a criterion here.** Keep the choice portable so that hosting can be decided at delivery: configuration through environment variables and nothing specific to a provider in the core. If a requirement can only be met with a provider-specific feature, say so and ask.
 
 - **Accept what the stakeholder asks for.** If you disagree technically, say so once, with concrete risks, and follow their decision.
 - If the stakeholder already has a stack preference, treat it as input and state the concrete risks once.
@@ -60,7 +64,7 @@ Design with the vocabulary below, without swapping it for "component", "service"
 Classify each module's dependencies. The category defines how it is tested across the seam:
 
 1. **In-process:** pure computation or in-memory state, no I/O. It can always be deepened: test directly through the interface, no adapter.
-2. **Locally substitutable:** a local stand-in exists for testing (e.g. PGLite in place of Postgres, an in-memory file system). Test with the stand-in running in the suite. The seam is internal, with no port on the external interface. **When choosing the stack, prefer technologies that have such a stand-in.**
+2. **Locally substitutable:** a local stand-in exists for testing (e.g. PGLite in place of Postgres, an in-memory file system). Test with the stand-in running in the suite. The seam is internal, with no port on the external interface. **When choosing the stack, prefer technologies that have such a stand-in.** **Prefer the real service in a container** (the project's Docker setup from the bootstrap) when Docker is available: a stand-in such as PGLite serializes the work and cannot prove concurrency (in a real run, only a real Postgres exposed deadlocks and races). Use the stand-in when Docker is not available or concurrency does not matter.
 3. **Remote but yours** (your own services across a network): define a **port** at the seam. The logic stays in the deep module; the transport comes in as an injected **adapter** (HTTP, gRPC, a queue in production; in memory in tests).
 4. **Truly external** (Stripe, Twilio, third-party services): the module receives the dependency as an injected port, and tests provide a fake adapter.
 
@@ -73,7 +77,7 @@ Cover, using the vocabulary of `GLOSSARY.md`:
 - **Contracts** of APIs and events.
 - **Security:** a light threat model (who attacks what, assets, authentication and authorization, personal data, secrets), with a mitigation for each relevant threat.
 - **External integrations** and what happens when they fail.
-- **Observability, deploy and environments** (a decision; building it belongs to the bootstrap phase).
+- **Observability and environments:** local only. Hosting, deploy and production environments are decided in the delivery phase, if the stakeholder wants to publish.
 - **UI base** and how it enters the bootstrap (installation) and the design system (construction). No later porting.
 
 ### Design It Twice, only for critical modules

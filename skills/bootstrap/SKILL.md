@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Prepares the project to be built: creates the GitHub repository, sets up issues and labels for the agents, generates the scaffold of the approved stack, builds CI (and previews, if hosting allows), generates the guided script for steps only humans can do, and proves it with a green CI. Requires approval at the end. Use after the architecture is approved.
+description: Prepares the project to be built: creates the GitHub repository, sets up issues and labels for the agents, generates the scaffold of the approved stack, proposes a container setup (Docker), builds CI scoped to the stakeholder's choice, generates a guided script only if something needs a human, and proves it with a green CI. Requires approval at the end. Use after the architecture is approved.
 ---
 
 # Bootstrap and CI/CD (phase 3)
@@ -18,6 +18,8 @@ Prerequisite: architecture approved in `docs/STATUS.md`. If not, stop and ask fo
 ## 1. Pre-check
 
 Verify `git`, `gh` (`gh auth status`) and the stack's runtime (the version the ADRs require). For each missing item, **stop and guide the stakeholder step by step** (installation and `gh auth login`), because they have to do it themselves. Only move on with everything ready.
+
+Also check whether **Docker** is available (`docker --version` and `docker info`). It is **optional**: if it is missing, do not block, but say that the container setup of section 4 will not be verified.
 
 Also check the **`git` identity** (`git config user.name` and `user.email`). If missing, ask the stakeholder which name and e-mail to use and set it **only in this repository** (`git config --local`), never `--global`. As an option, offer GitHub's `noreply` e-mail so their personal e-mail is not exposed.
 
@@ -65,9 +67,22 @@ Use the **official commands** of the framework chosen in the ADRs, checking the 
 
 Prove that the app **builds and renders** a page with a component of the base, and that `verify` passes. Tell the stakeholder to install the base's official skill or CLI (it will be used in the design system phase) and record that in the project's README.
 
+**Container (Docker).** Always **suggest** it, and ask once with a recommendation:
+
+- **Recommend yes** when the project has a server or a database: a `Dockerfile` for the app and a `compose.yaml` that brings up the app **and its backing services** (the database, with a volume for the data), so that anyone runs the whole project with `docker compose up`. The same setup gives the tests a real database (see the architecture's dependency categories) and is what the delivery phase packages.
+- For a project with no server and no database (a static page, a library), say it is **optional** and why (`npm run dev` is enough), and let the stakeholder decide.
+- Rules: pin image tags to a version (never `latest`); run as a non-root user; add a `.dockerignore`; no secret in the image or in versioned files (use `env_file` pointing to the untracked `.env`); do **not** build images in CI by default (it costs minutes).
+- **Prove it** only if Docker is available: from a clean state run `docker compose up --build`, check that the app answers (and that the data survives a restart if there is a database), then `docker compose down`, and show the real output. If Docker is not available, write "container not verified" in the handover; never claim it works.
+- Document `docker compose up` in the project's README next to the other ways to run it.
+
 ## 5. CI (GitHub Actions)
 
-`.github/workflows/ci.yml`, triggered on **pull requests to any base branch** (in the implementation phase, ticket PRs go to milestone branches, not to `main`) and on push to `main`:
+**CI scope: ask and warn.** Every CI run spends GitHub Actions minutes, and how many minutes are included depends on the plan and on whether the repository is public or private: **check the current figures in GitHub's documentation** before quoting any. Ask the stakeholder, with this explanation, which scope they want:
+
+- **`main-only` (recommended default):** CI runs on **pull requests to `main`** only. It keeps the cost low. The consequence: during implementation, ticket PRs go to milestone branches and get **no CI**; the per-ticket gate becomes the full `verify` run by the coordinator, and CI first runs when the milestone PR is opened against `main`, so a failure that only shows up in CI is found at the end of the milestone, not per ticket.
+- **`all-prs`:** CI runs on pull requests to **any** base branch (and on push to `main`). It gives feedback per ticket and costs more minutes.
+
+Record `subgate: bootstrap, ci scope: main-only|all-prs (date)` in `docs/STATUS.md` and the choice with its consequence in `CLAUDE.md`. The workflow `.github/workflows/ci.yml` is then triggered accordingly (`pull_request` with `branches: [main]` for `main-only`):
 
 - runs `verify`, with dependency caching and `concurrency` to cancel obsolete runs;
 - **minimal permissions** (`permissions: contents: read`) and no secret exposed to PRs from forks;
@@ -80,16 +95,13 @@ Security baseline, not replacing the security review of the final phase:
 - **secret scanning.** What GitHub's documentation says (check again, plans change): native scanning runs for free on **public repositories**; on private organization repositories it requires GitHub Secret Protection on the Team or Enterprise Cloud plans; for a private personal-account repository the access page lists neither Free nor Pro (this suggests unavailable, but the documentation does not say so explicitly). Push protection on the repository requires GitHub Secret Protection. So for a **private repository on a personal account**, **do not assume it exists**: use a secret-scanning action in CI (check the current one) and tell the stakeholder exactly what is active and what is not;
 - **Dependabot:** alerts appear in the Free account's list, but the documentation read **does not state** whether they apply to private repositories, nor does it cover automatic updates. Enable `dependabot.yml`, **read back what GitHub accepted** and report the real result.
 
-## 6. Preview and deploy
+## 6. Hosting is not decided here
 
-According to the hosting decided in the ADRs:
-
-- if it offers **preview per PR**, configure it (by native integration or workflow);
-- **do not do a production deploy here.** It stays in the final phase, with its own gate. Record in `docs/agents/deploy.md` (the delivery phase reads this file) the hosting, the deploy command if it is already known, and what is missing for it.
+v1 runs on the stakeholder's machine. **Do not choose a host, do not configure previews or deployment, and do not ask for hosting accounts.** If the stakeholder later wants to publish, the delivery phase decides the hosting, reviews what the exposure changes and deploys, each with its own gate. Create `docs/agents/deploy.md` with one line: `Hosting: not decided; decided in the delivery phase, only if the stakeholder wants to publish.`
 
 ## 7. Steps only humans can do
 
-For credentials, CI secrets and third-party dashboards (hosting, database, authentication, etc.), generate a **guided script** at `scripts/setup-wizard.sh`, from `wizard-template.sh` (in this folder):
+**Only if something that a human must do is needed to run the project** (an API key for a service the PRD requires, a CI secret that CI really uses), and not for hosting (that belongs to delivery). If nothing is needed, **skip this section and say so**. Otherwise, for those credentials and third-party dashboards, generate a **guided script** at `scripts/setup-wizard.sh`, from `wizard-template.sh` (in this folder):
 
 1. Read the repo (`.env.example`, workflows: each `secrets.*` and `vars.*` is a value the script must produce) and list the stages and the values of each one to the stakeholder. They can add, remove or reorder.
 2. For each stage, write the exact path (URL, where to click, where the value appears, which variable it fills). **If you do not know the current interface, say so and check the documentation; never invent steps.**
@@ -119,7 +131,7 @@ The flow is **one PR per task, with CI required**. Protection of `main` (CI requ
 
 ## 10. Mandatory gate
 
-Hand over to the stakeholder: the link to the repository and the green CI, what is active and what is **not** (branch protection, secret scanning), the path of the guided script and what is missing for the deploy. Ask for **explicit** approval.
+Hand over to the stakeholder: the link to the repository and the green CI, what is active and what is **not** (branch protection, secret scanning), the **CI scope** chosen and what it implies for the implementation phase, whether the **container was verified**, and the path of the guided script if there is one. Ask for **explicit** approval.
 
 When approved, update `docs/STATUS.md`: `phase: bootstrap approved`, with the date. Next phase: visual direction (after it, design system, layout and tasks).
 

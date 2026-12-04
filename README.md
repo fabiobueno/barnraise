@@ -18,7 +18,8 @@ The name comes from the *barn raising*: a community with different skills coming
 4. **Node.js** (current version), used by the design system checks (`npx`).
 5. **Linux, macOS or WSL**: the session-start hook is a `bash` script, so the plugin **does not work on plain Windows** (use WSL).
 6. **Claude Design (mandatory).** The team draws visual directions and screens as boards in **Claude Design**, and publishes the design system there. This requires a Claude session **logged in to claude.ai** and the design feature available on your plan (availability by plan varies: check Anthropic's help center). Anyone using Claude Code with only an API key, Bedrock or Vertex **probably does not have access**. It is only needed for projects **with an interface**: projects without one (API, library, command-line tool) never use it. Without the feature, the team says so when it reaches the visual direction phase and stops there.
-7. **The official skill or CLI of the chosen UI base** (shadcn, Material UI or Ant Design), which the team guides you to install once the base is defined.
+7. **Docker** (optional, recommended): the team suggests a container setup so the whole project runs with `docker compose up`. Without Docker the team still works and says that the container was not verified.
+8. **The official skill or CLI of the chosen UI base** (shadcn, Material UI or Ant Design), which the team guides you to install once the base is defined.
 
 ## Installation
 
@@ -43,13 +44,15 @@ The pipeline is made for new projects. Interactive phases run in the conversatio
 
 There are **mandatory gates**: the team stops and waits for your approval before moving on.
 
+**Local first, proportional to the project.** The team assumes your project runs on your own machine: it does not pick a host or add accounts, login or integrations you did not ask for, and anything that goes beyond what you said is flagged as extra scope. Publishing is an optional last step in the delivery phase, when the team chooses the hosting with you, reviews what the exposure changes and deploys with its own gate. The process also scales with the project: a personal tool is recommended the **Light** profile (fewer boards, tickets and reviews).
+
 | # | Phase | Skill | State |
 |---|---|---|---|
 | - | Entry point and resume | `/barnraise:squad` | v0 |
 | 0 | Interview about the idea | `/barnraise:interview` | v0 |
 | 1 | PRD and stories, with a gate | `/barnraise:prd` | v0 |
 | 2 | Architecture, stack and UI base, with a gate | `/barnraise:architecture` | v0 |
-| 3 | Bootstrap, CI and preview, with a gate | `/barnraise:bootstrap` | v0 |
+| 3 | Bootstrap, CI (scope of your choice) and container setup, with a gate | `/barnraise:bootstrap` | v0 |
 | 4 | Visual direction (boards in Claude Design; produces `DESIGN.md`), with a gate | `/barnraise:visual-direction` | v0 |
 | 5 | Design system on the chosen UI base, published to Claude, with a gate | `/barnraise:design-system` | v0 |
 | 6 | Screen layout as boards in Claude Design, with two gates | `/barnraise:layout` | v0 |
@@ -57,7 +60,7 @@ There are **mandatory gates**: the team stops and waits for your approval before
 | 8 | Implementation by tickets, with approval per milestone | `/barnraise:implement` | v0 |
 | 9 | QA against the acceptance criteria | `/barnraise:qa` | v0 |
 | 10 | System review and security in three layers | `/barnraise:review-security` | v0 |
-| 11 | Documentation and delivery (deploy with its own gate) | `/barnraise:delivery` | v0 |
+| 11 | Documentation, local packaging and, only if you want, publishing (deploy with its own gate) | `/barnraise:delivery` | v0 |
 | - | **Import design**: screens created or changed in Claude Design become stories, tickets and code | `/barnraise:import-design` | v0 |
 
 ### Claude Design

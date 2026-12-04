@@ -16,7 +16,7 @@ Prerequisite in `docs/STATUS.md`: `phase: implementation done`. If missing, stop
 ## 1. Prepare
 
 1. Confirm `main` is clean and up to date, and that `verify` passes. Show the real output.
-2. Make sure the app starts **through the project's command** (not a stray static server). If it depends on secrets or external services, **stop and guide the stakeholder** (and, for credentials, use the bootstrap's guided script).
+2. Make sure the app starts **through the project's command** (or `docker compose up` if the project has the container setup), not a stray static server. If it depends on secrets or external services, **stop and guide the stakeholder** (and, for credentials, use the bootstrap's guided script).
 3. Ask **once**: "May I open bug issues in the repository when QA finds defects?" Record the answer. Without permission, each issue asks for confirmation.
 
 ## 2. Dispatch `qa`
