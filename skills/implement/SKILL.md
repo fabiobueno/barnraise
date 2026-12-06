@@ -63,6 +63,8 @@ Take the next ticket from the **frontier** (no open blocker). Declare its title 
 
 ### 4.3 Review
 
+**Light profile:** the per-ticket review runs only when the diff is risky: it touches user input or parsing, files or the file system, concurrency or locking, authentication or secrets, data migration or anything that can lose or corrupt the user's data. Decide from the diff stat and the ticket, and record `Ticket <n>: review skipped (low risk) — <why>`. A skipped ticket still needs green checks (section 4.5), and the milestone review covers it. In Standard and Full, every ticket is reviewed.
+
 Generate the **review package** in a file: commit list, statistical summary and diff with context (`git log --oneline BASE..HEAD`, `git diff --stat BASE..HEAD`, `git diff -U10 BASE..HEAD`, redirected to the absolute path `<repo root>/.barnraise/implementation/ticket-<n>-diff.md`). The diff **does not enter your context**.
 
 Dispatch the `reviewer` agent (`barnraise:reviewer`, **mode 1**) with: the issue path, the report, the diff file and the **global constraints copied literally** from `docs/product/tasks.md` that bind this ticket. **Never** pre-judge findings ("do not flag X", "at most Minor"): if you are writing that, you are skipping a review loop. Do not ask it to rerun tests the dev already ran.
@@ -158,7 +160,7 @@ Narrate little between calls: one short line. The log and the tool results carry
 
 ## 9. Project profile
 
-- **Light:** one or two milestones; never parallelize; the per-ticket review stays mandatory. **Proportion of the defenses:** scale robustness to the profile. A rare race, a window of a few instructions or an exotic file system goes to *known limitations* (README or PRD), not to a new mechanism, unless it can lose or corrupt the user's data in a normal use. **Later fix tickets** (from QA, review or security) go together in **one** fix milestone, not one milestone each.
+- **Light:** one or two milestones; never parallelize; the per-ticket review runs only on risky diffs (section 4.3) and the milestone review is mandatory. **Proportion of the defenses:** scale robustness to the profile. A rare race, a window of a few instructions or an exotic file system goes to *known limitations* (README or PRD), not to a new mechanism, unless it can lose or corrupt the user's data in a normal use. **Later fix tickets** (from QA, review or security) go together in **one** fix milestone, not one milestone each.
 - **Standard:** as described.
 - **Full:** as Standard, and the milestone review includes a second pass of the `reviewer` on the "spec" axis against the whole PRD.
 
