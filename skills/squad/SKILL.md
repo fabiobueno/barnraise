@@ -1,6 +1,6 @@
 ---
 name: squad
-description: Entry point of the development team. Use ALWAYS when the user describes a new project, app, site, system or product idea, asks to build something substantial, or wants to resume a project that already has docs/STATUS.md. Drives the team pipeline (interview, PRD, architecture, bootstrap, visual direction, design system, layout, tasks, implementation, QA, security review, delivery) in order, with approval gates. Do not use for small fixes, questions or one-off tweaks.
+description: Entry point of the development team. Use ALWAYS when the user asks for a new project, tool, script, CLI, app, site, system or product to be built from scratch (even a small one: the Light profile scales the process down), asks to build something substantial, or wants to resume a project that already has docs/STATUS.md. Drives the team pipeline (interview, PRD, architecture, bootstrap, visual direction, design system, layout, tasks, implementation, QA, security review, delivery) in order, with approval gates. Do not use for fixes or changes to existing code, questions or one-off tweaks.
 ---
 
 # Squad: the team's entry point

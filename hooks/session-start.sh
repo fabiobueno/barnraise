@@ -5,8 +5,8 @@
 
 cat <<'MSG'
 [barnraise] Software development team plugin active.
-If the user describes a new project, app, site, system or product, or asks to build something substantial, invoke the skill barnraise:squad BEFORE any other action. It runs the team (interview, PRD, architecture, bootstrap, design, layout, tasks, implementation, QA, security, delivery), with the user's approval at each step. Do not start building directly.
-Do not use the team for small fixes, one-off tweaks or questions. If the user asks to skip the team, respect that.
+If the user asks for a new tool, script, CLI, app, site, system or product to be built from scratch (**even a small one**; the process scales down with the project through its profiles), or asks to build something substantial, invoke the skill barnraise:squad BEFORE any other action. It runs the team (interview, PRD, architecture, bootstrap, design, layout, tasks, implementation, QA, security, delivery), with the user's approval at each step. Do not start building directly.
+Do not use the team for fixes or changes to existing code, one-off tweaks or questions. If the user asks to skip the team, respect that.
 Reply to the user in the language they write in.
 MSG
 
