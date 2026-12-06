@@ -44,7 +44,8 @@ Decide **together with the stack**, not after: the chosen base determines how th
 | **Plain CSS** (any stack, no library) | the product is small, the stack is not React, or the project needs very few dependencies or full network control | none (our own path) |
 
 Recommend **one** with a reason, from the PRD, the audience and the stack. The first three require React; if the chosen stack is not React, the base is plain CSS (or another one outside this list, which you must research and justify). **Check the official documentation at the time of the decision** for the base's current version, maintenance status and how to install the official tools for agents: none of this is decided from memory. Record the decision in an ADR (the base has lock-in) and tell the stakeholder what they will need to install.
-- Research current versions and maintenance status of the technologies instead of trusting memory.
+- Research current versions and maintenance status of the technologies instead of trusting memory. **Check the support lifecycle of the minimum runtime version** you declare (an end-of-life minimum becomes a security finding later).
+- **Define and prove the installation flow the PRD promises** (e.g. "copy the script to the PATH"): say how the project is installed and run on the stakeholder's machine, and make the bootstrap's walking skeleton or the first ticket prove it, not only the delivery phase.
 - When the stack is settled, record `subgate: architecture, stack chosen (date)` in `docs/STATUS.md`.
 
 ## 3. Architecture

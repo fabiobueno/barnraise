@@ -77,7 +77,7 @@ Not every project needs the same weight, and **the process must scale down with 
 | **Standard** | a product for other people, or with real data, of medium scope | the process as described in the skills |
 | **Full** | many screens and stories, sensitive data, critical integrations, regulatory requirements | QA exploration, whole-project security and more architecture rigor |
 
-Record `profile: light|standard|full (date)` in `docs/STATUS.md`. **When resuming**, if `PRD approved` is recorded but there is no `profile:` line, propose the profile before moving to the architecture. **Each phase reads the profile and says in its own skill what changes.** Without a decision from the stakeholder, use **Standard**. Changing profile later is allowed; record the change and the reason. The profile never removes a mandatory gate nor the law of verification: it reduces the **amount** of exploration, not the honesty of the evidence.
+When you propose the profile, **say in one or two lines what the next heavier profile would add** (so the stakeholder chooses knowing what they give up). Record `profile: light|standard|full (date)` in `docs/STATUS.md`. **When resuming**, if `PRD approved` is recorded but there is no `profile:` line, propose the profile before moving to the architecture. **Each phase reads the profile and says in its own skill what changes.** Without a decision from the stakeholder, use **Standard**. Changing profile later is allowed; record the change and the reason. The profile never removes a mandatory gate nor the law of verification: it reduces the **amount** of exploration, not the honesty of the evidence.
 
 ## 6. After delivery
 

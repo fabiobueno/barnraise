@@ -30,6 +30,8 @@ Break the work into tickets that:
 
 **Sizing:** a task is the smallest unit that carries its own test cycle and deserves a reviewer's gate. Configuration, scaffolding and documentation go in the ticket whose delivery needs them. Only split where a reviewer could reject one ticket and approve its neighbor. Each ticket ends in an independently testable delivery.
 
+**Could stories get no ticket** unless the stakeholder asks for one: list them as "not planned" in the coverage table and ask if they want any.
+
 **Proportion.** Every ticket costs a developer, a reviewer and a verification, so **prefer fewer, thicker slices** and fuse tickets that only add one field, state or message to a slice that already exists. As a guide: **Light** about 8 tickets and 1 or 2 milestones; **Standard** up to about 15. If the breakdown goes beyond that, show the stakeholder why and offer to cut v1 scope before publishing.
 
 **The design system already exists in code.** It was built in its own phase, inside the real UI base, so no ticket recreates components or "ports" anything. Tickets **compose** those components following the layout's **approved boards** (the snapshot in the repository): the board is the visual reference and the components in the code are what you use. If a ticket finds that a component is missing, that is a **design system change**, handled as an exception with the stakeholder's approval, and not part of the slice.

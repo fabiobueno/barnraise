@@ -46,7 +46,8 @@ The recommendations in this interview are the main way a small idea grows into a
 
 - **Never replace a decision the stakeholder already stated.** If your proposal contradicts or goes beyond what they said (accounts, login, online access, integrations, extra features), mark the question **[adds scope]**, quote what they said before, offer the **minimal alternative first** and say what the larger one costs. If they accept it, record in the decisions table "Overrides: <what they said before>", never a plain "approved proposal".
 - **Hosting and budget are not interview topics.** Assume v1 runs on the stakeholder's own machine; publishing is decided at the end, in the delivery phase. Do not ask about hosting, plans or monthly cost, and do not turn "personal use" into "online with login". Exception: when the idea is multi-user or public by nature and the stakeholder says so, record who must reach it as a **requirement of the product**, not as a hosting choice.
-- **Ask what they would cut.** Before closing, list the v1 items and ask which of them the success sentence does not need.
+- **Wishes are not scope.** When the stakeholder says "it would be nice", "maybe" or "later", record it as **Could** or **out of v1**, never as a Must, and do not plan it.
+- **Ask what they would cut.** This is a **mandatory step of the closing** (see "End of the interview"): list the v1 items and ask which of them the success sentence does not need.
 - **Stack:** suggest 2–3 options with trade-offs and recommend one, but **accept what the stakeholder asks for**. The final stack decision is formalized in the architecture phase; here, only record preferences and constraints.
 
 ## Glossary
@@ -64,6 +65,8 @@ The glossary is not a spec, a draft or a place for technical decisions.
 ## End of the interview
 
 It ends when the frontier is empty (no open branch, nothing assumed silently) **and the stakeholder confirms** that the understanding is shared.
+
+**Before asking for that confirmation, do the cut step, always:** list the v1 items and ask explicitly "which of these does the success sentence not need?". Do not skip it because the idea looks small. Record the answer (even "none") in the decisions table. Without it, the interview is not closed.
 
 Then write `docs/product/interview.md` with: intent and the why, who uses it, success and failure, anti-goals, closed decisions (with who decided: stakeholder or an approved proposal of yours), constraints, stack preferences, research done and what stayed open, and a **size read** in one line (who uses it, roughly how many stories and screens, sensitive data yes or no) with the profile you will probably recommend after the PRD. Create `docs/STATUS.md` or update it: `phase: interview done`.
 
