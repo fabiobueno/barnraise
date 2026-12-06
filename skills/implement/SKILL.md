@@ -156,7 +156,7 @@ Narrate little between calls: one short line. The log and the tool results carry
 
 ## 9. Project profile
 
-- **Light:** one or two milestones; never parallelize; the per-ticket review stays mandatory.
+- **Light:** one or two milestones; never parallelize; the per-ticket review stays mandatory. **Proportion of the defenses:** scale robustness to the profile. A rare race, a window of a few instructions or an exotic file system goes to *known limitations* (README or PRD), not to a new mechanism, unless it can lose or corrupt the user's data in a normal use. **Later fix tickets** (from QA, review or security) go together in **one** fix milestone, not one milestone each.
 - **Standard:** as described.
 - **Full:** as Standard, and the milestone review includes a second pass of the `reviewer` on the "spec" axis against the whole PRD.
 

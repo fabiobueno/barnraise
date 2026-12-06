@@ -17,13 +17,13 @@ Prerequisite: architecture approved in `docs/STATUS.md`. If not, stop and ask fo
 
 ## 1. Pre-check
 
-Verify `git`, `gh` (`gh auth status`) and the stack's runtime (the version the ADRs require). For each missing item, **stop and guide the stakeholder step by step** (installation and `gh auth login`), because they have to do it themselves. Only move on with everything ready.
+Verify `git`, `gh` (`gh auth status`) and the stack's runtime (the version the ADRs require). For each missing item, **stop and guide the stakeholder step by step** (installation and `gh auth login`), because they have to do it themselves. Only move on with everything ready. **Also check whether the minimum runtime version declared in the ADR exists on this machine** (not only a newer one); if it does not, say so now and agree on how it will be exercised (a container, a version manager, or CI on every PR) instead of discovering it at the end.
 
 Also check whether **Docker** is available (`docker --version` and `docker info`). It is **optional**: if it is missing, do not block, but say that the container setup of section 4 will not be verified.
 
 Also check the **`git` identity** (`git config user.name` and `user.email`). If missing, ask the stakeholder which name and e-mail to use and set it **only in this repository** (`git config --local`), never `--global`. As an option, offer GitHub's `noreply` e-mail so their personal e-mail is not exposed.
 
-**Merge e-mail privacy.** The local identity does not cover merges done on GitHub's side (`gh pr merge`, the merge button): GitHub uses the **account's** e-mail as author. Tell the stakeholder to turn on "Keep my email addresses private" (and, if they want, "Block command line pushes that expose my email") in GitHub's e-mail settings **before the first merge**, since the setting cannot be read through our token. After the first merge, check `git log -1 --format=%ae origin/main`; if it shows a personal address, tell the stakeholder (history stays that way; in a private repository the exposure is low, but it matters if the repository is ever published).
+**Merge e-mail privacy.** The local identity does not cover merges done on GitHub's side (`gh pr merge`, the merge button): GitHub uses the **account's** e-mail as author. **Ask the stakeholder to turn it on and confirm before the first merge; do not merge until they answer** (we cannot read the setting; if they decline, record it as an accepted risk). Tell the stakeholder to turn on "Keep my email addresses private" (and, if they want, "Block command line pushes that expose my email") in GitHub's e-mail settings **before the first merge**, since the setting cannot be read through our token. After the first merge, check `git log -1 --format=%ae origin/main`; if it shows a personal address, tell the stakeholder (history stays that way; in a private repository the exposure is low, but it matters if the repository is ever published).
 
 ## 2. Repository
 

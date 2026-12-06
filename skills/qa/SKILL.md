@@ -25,6 +25,7 @@ If the project has an interface in code, settle sections 2b (detector, and its a
 
 The profile sets the depth:
 
+- **Always include a pass "what happens when the environment refuses"** (no permission, full disk, missing or unreadable input), in every profile.
 - **Light:** the acceptance matrix of each story (real behavior, happy path and the most likely error) and a smoke test of the main flow.
 - **Standard:** the full matrix, the *Review Focus* cases, the audit of the tests (coupled to the implementation, tautological), the **red-green** verification of each regression test and, when there is an interface in code, the **technical UI audit** (section 2c).
 - **Full:** everything in Standard (including the UI audit), plus **exploration** of edge cases (empty, huge, duplicated, special inputs; concurrency; failure of an external dependency), keyboard-only accessibility and responsiveness at widths 360, 768, 1024 and 1440 px, and a basic performance look at the main flow.
